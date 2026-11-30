@@ -54,7 +54,7 @@
     "hs-window": "Open the curtains",
     "hs-welcome": "Welcome · have a seat",
     "hs-about": "About me · the diploma",
-    "hs-services": "Services & fees · the plant shelf",
+    "hs-services": "Modalities & fees · the plant shelf",
     "hs-blog": "Writing · the top shelf",
     "hs-resources": "Client resources · the middle shelf",
     "hs-contact": "Contact · the calendar",
@@ -379,7 +379,7 @@
 
   function openPanel(name) {
     // in Chinese mode use the translated panel when one exists
-    // (About, Services & Fees, Contact); everything else stays English
+    // (Welcome, About, Modalities & Fees, Contact); everything else stays English
     const tpl =
       (isZh() && document.getElementById("panel-" + name + "-zh")) ||
       document.getElementById("panel-" + name);

@@ -3,6 +3,13 @@
 # post list in the Writing panel. Layout is this file itself.
 layout: null
 ---
+{%- comment -%}
+  About photo: the photo shows only when a file named assets/art.jpg exists.
+  To add one, put a square-ish photo in the assets folder named art.jpg and
+  push; nothing else needs changing (both languages and the search-engine
+  data pick it up). Delete the file to hide the photo again.
+{%- endcomment -%}
+{%- assign about_photo = site.static_files | where: "path", "/assets/art.jpg" | first -%}
 <!doctype html>
 <html lang="en">
 <head>
@@ -55,7 +62,7 @@ layout: null
         "name": "Art Xu",
         "jobTitle": "Registered Associate Marriage and Family Therapist",
         "url": "https://artxutherapy.com/",
-        "image": "https://artxutherapy.com/assets/art.jpg",
+        {% if about_photo %}"image": "https://artxutherapy.com/assets/art.jpg",{% endif %}
         "email": "hello@artxutherapy.com",
         "telephone": "+1-415-625-3377",
         "knowsAbout": [
@@ -64,6 +71,7 @@ layout: null
           "Inner child work",
           "Psychodrama",
           "Somatic therapy",
+          "Equine-assisted therapy",
           "Nervous system regulation"
         ],
         "hasCredential": {
@@ -81,7 +89,7 @@ layout: null
         "@id": "https://artxutherapy.com/#practice",
         "name": "Art Xu, AMFT — Therapy",
         "url": "https://artxutherapy.com/",
-        "image": "https://artxutherapy.com/assets/art.jpg",
+        {% if about_photo %}"image": "https://artxutherapy.com/assets/art.jpg",{% endif %}
         "description": "Online therapy for complex developmental trauma, attachment, and inner child work, integrating psychodrama and somatic practices. Telehealth sessions for clients throughout California.",
         "email": "hello@artxutherapy.com",
         "telephone": "+1-415-625-3377",
@@ -335,7 +343,7 @@ layout: null
 
         <!-- ======================= PLANT SHELF (Services) ======================= -->
         <g transform="translate(6,190) scale(0.85)">
-        <g id="hs-services" class="hotspot" tabindex="0" role="button" aria-label="Services — shelf of plants and small figures">
+        <g id="hs-services" class="hotspot" tabindex="0" role="button" aria-label="Modalities and fees — shelf of plants and small figures">
           <!-- generous invisible hit area: hovering anywhere near the shelf counts -->
           <rect x="22" y="158" width="210" height="126" fill="transparent"/>
           <rect x="30" y="228" width="196" height="12" rx="4" fill="#b0834b"/>
@@ -679,7 +687,7 @@ layout: null
     <button id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="icon-nav"></button>
     <nav id="icon-nav" aria-label="Site sections">
       <button data-panel="about"><span class="nav-icon" aria-hidden="true">📜</span><span class="t-en">About</span><span class="t-zh" lang="zh-Hans">关于我</span></button>
-      <button data-panel="services"><span class="nav-icon" aria-hidden="true">🪴</span><span class="t-en">Services &amp; Fees</span><span class="t-zh" lang="zh-Hans">服务与收费</span></button>
+      <button data-panel="services"><span class="nav-icon" aria-hidden="true">🪴</span><span class="t-en">Modalities &amp; Fees</span><span class="t-zh" lang="zh-Hans">治疗方法与收费</span></button>
       <button data-panel="blog"><span class="nav-icon" aria-hidden="true">📚</span><span class="t-en">Writing</span><span class="t-zh" lang="zh-Hans">文章</span></button>
       <button data-panel="resources"><span class="nav-icon" aria-hidden="true">🗂️</span><span class="t-en">Resources</span><span class="t-zh" lang="zh-Hans">资源</span></button>
       <button data-panel="contact"><span class="nav-icon" aria-hidden="true">📅</span><span class="t-en">Contact</span><span class="t-zh" lang="zh-Hans">联系</span></button>
@@ -713,23 +721,21 @@ layout: null
 
   <section id="panel-about">
     <h2 class="panel-title">Hi, I'm Art.</h2>
-    <img class="me-photo" src="assets/art.jpg" alt="Art Xu, Registered Associate Marriage and Family Therapist" onerror="this.style.display='none'" />
-    <p>I was in my late twenties when it dawned on me that I needed help with my mental health. As the saying goes, you can't get away from yourself. And I sure tried, mostly by keeping myself busy with work and distractions. When I was tired of running, I started looking inwards, first through meditation, and then therapy. It was scary and painful, but it was better than being numb. Gradually, I felt the visceral reactive patterns behind how I perceive myself and how I relate to others. </p>
-    <p>I relate to the descriptions of kids that had to grow up fast in response to distressing circumstances: a home that feels scary, earning care instead of receiving it, their needs rejected or ignored, losing themselves to becoming what their family needed. That kind of childhood leaves deeply wired reactive patterns. They live in the body and show up in the ways we approach relationships. They can compel us to act in ways that hurt us or those close to us.</p>
-    <p>The patterns were good enough, adaptive enough, to get us to where we are now, but they also meant shutting off other aspects of ourselves that nevertheless yearn to be known... given the right time and place.</p>
-    <p>I also experienced profound shifts as the wounds protected by these reactive patterns are honored, soothed, and loved — a naturally emerging aliveness and greater sense of agency. For me, therapy is about restoring our relationship with ourselves and our connection to life. </p>
-    <p>Our therapy can be that: a place safe enough to remember and to experiment. We give our attention and support to whatever needs to be expressed, whether through words, or sounds, or movement.</p>
-    <p>The room reflects how I think about this work: unhurried, warm, playful. It isn't forceful. It's about making room, letting your nervous system unfold, and trusting it knows what it needs to grow.</p>
+    {% if about_photo %}<img class="me-photo" src="assets/art.jpg" alt="Art Xu, Registered Associate Marriage and Family Therapist" />{% endif %}
+    <p>For me, therapy is about restoring our relationship with ourselves and our connection to life.</p>
+    <p>In this office, we create a space together that feels safe enough to experiment with new ways of being and expressing yourself. We go slowly, because reworking deep habits can be scary and uncomfortable. So can reclaiming yourself in a world that often insists you be someone else.</p>
+    <p>Together, we turn toward the truths of your inner experience that need to be known and honored, whether they come through words, sounds, or movement.</p>
+    <p>The work can feel heavy, contracted, or frozen, and it can also feel warm, joyful, and playful. We build your nervous system's capacity to meet whatever arises, honoring reactive, protective patterns, soothing deep fears, and grieving tender losses along the way. As you develop trust in your body's natural, dynamic capacity to respond to life's stressors, an easy aliveness and a steady sense of agency often emerge.</p>
     <p class="fineprint">Registered Associate Marriage and Family Therapist<br/>License Number: 154708<br/>Licensee Name: XU, AO<br/>Supervised by a Licensed Marriage and Family Therapist</p>
   </section>
 
   <section id="panel-services">
-    <h2 class="panel-title">Services &amp; Fees</h2>
+    <h2 class="panel-title">Modalities &amp; Fees</h2>
     <ul class="cards">
-      <li><h3>Attachment Repair</h3><p>Working with visceral reactions and distorted perspectives that come up when our needs for attachment are triggered. Primarily formed during the first two years of life, they are mostly unconscious and yet fundamentally influence the way we experience ourselves in relation to other people.</p></li>
-      <li><h3>Inner Child Reparenting</h3><p>Gently meeting the younger parts that are still waiting for someone to show up, and giving them what they didn't get the first time: attunement, soothing, protection, delight.</p></li>
-      <li><h3>Psychodrama</h3><p>Experiential work that brings old scenes into the present moment, so they can get unstuck and have room to move and transform. Receive what was needed back there back then.</p></li>
-      <li><h3>Somatic Practices</h3><p>Body-based awareness and exploration (breath, grounding, movement, vocalization, sensation) that helps you notice fight, flight, fawn, or freeze in real time, and teach your nervous system to let the charge flow through.</p></li>
+      <li><h3>Attachment Repair &amp; Inner Child Reparenting</h3><p>Our earliest relationships shape how we see ourselves in relation to others. These patterns form mostly in early childhood and run largely outside our awareness, yet they take over, through intense reactions and distorted perceptions, whenever our attachment needs are stirred. Together, we gently meet the younger parts of you still waiting for a loving, attuned caregiver, and help them take in the experiences they missed: belonging, support, nourishment, protection, loving limits, and delight.</p></li>
+      <li><h3>Psychodrama</h3><p>Experiential work that brings old inner scenes out into physical space, so we can release, rework, and transform them in the present moment.</p></li>
+      <li><h3>Somatic Practices</h3><p>Body-based awareness and exploration (breath, grounding, movement, vocalization, and sensation) that helps you notice fight, flight, fawn, or freeze as it happens, and learn to stay present as the charge moves through your nervous system.</p></li>
+      <li><h3>Equine-Assisted Therapy</h3><p>When it fits your goals, we may hold a special session at an equine therapy site. Horses respond to our nervous systems in real time, offering honest, nonjudgmental feedback that can bring new awareness to how we connect.</p></li>
     </ul>
     <p class="muted">Telehealth sessions are available for clients anywhere in California.</p>
     <h3 class="fees-heading">Fees</h3>
@@ -737,7 +743,7 @@ layout: null
       <tr><td>Individual session (50 min)</td><td>$150</td></tr>
       <tr><td>Initial consultation (20 min, phone)</td><td>Free</td></tr>
     </table>
-    <p>I reserve a portion of my practice for <strong>sliding-scale clients</strong> who cannot afford my standard rate. If money is an issue, please still reach out to see if we can make it work.</p>
+    <p>I reserve a portion of my practice for <strong>sliding-scale clients</strong> who cannot afford my standard rate. I invite you to ask for what you need in relation to payment in order to make therapy accessible for you.</p>
     <p>I am an out-of-network provider. I can provide a monthly superbill for insurance reimbursement, and I'm happy to walk you through how that works.</p>
   </section>
 
@@ -822,23 +828,21 @@ layout: null
 
   <section id="panel-about-zh" lang="zh-Hans">
     <h2 class="panel-title">你好，我是 Art。</h2>
-    <img class="me-photo" src="assets/art.jpg" alt="Art Xu，注册助理婚姻家庭治疗师" onerror="this.style.display='none'" />
-    <p>快三十岁的时候，我才意识到自己的心理健康需要帮助。俗话说，人逃不开自己。我确实努力逃过——主要是用工作和各种消遣把自己填满。等到跑累了，我才开始向内看：先是冥想，然后是心理治疗。这个过程令人害怕，也很痛，但总好过麻木。渐渐地，我感受到了那些发自身体深处的反应模式——它们左右着我如何看待自己、如何与他人相处。</p>
-    <p>有一类孩子，因为处境艰难而不得不早早长大：家让人害怕；关爱要靠努力去换，而不是自然得到；自己的需要被拒绝或忽视；为了成为家人需要的样子而丢失了自己。这些描述让我深有共鸣。这样的童年会留下根深蒂固的反应模式。它们住在身体里，体现在我们对待关系的方式中，有时会驱使我们做出伤害自己或身边人的事。</p>
-    <p>这些模式曾经足够好、足够有用，才让我们走到了今天。但它们也意味着关闭了自己的其他部分——而那些部分依然渴望被看见……只要有合适的时间和地方。</p>
-    <p>我也亲身体验过深刻的转变：当这些反应模式所保护的伤口被尊重、被安抚、被爱时，一种生命力会自然地涌现，人也更能为自己做主。对我来说，心理治疗是修复我们与自己的关系，重建我们与生命的连结。</p>
-    <p>我们的咨询可以是这样一个地方：足够安全，可以去回忆，也可以去尝试。无论需要表达的是什么，我们都给予关注和支持——可以通过言语、声音，或者身体的动作。</p>
-    <p>这个房间体现了我对这份工作的理解：从容、温暖、有趣。它不强求，而是腾出空间，让你的神经系统慢慢舒展，并相信它知道自己成长需要什么。</p>
+    {% if about_photo %}<img class="me-photo" src="assets/art.jpg" alt="Art Xu，注册助理婚姻家庭治疗师" />{% endif %}
+    <p>对我来说，心理治疗是修复我们与自己的关系，重建我们与生命的连结。</p>
+    <p>在这间咨询室里，我们一起营造一个足够安全的空间，让你可以尝试新的存在方式和表达自己的方式。我们会慢慢来，因为改变根深蒂固的习惯可能令人害怕、让人不适；在一个常常要求你成为别人的世界里，重新找回自己也是如此。</p>
+    <p>我们一起转向你内在体验中那些需要被了解、被尊重的真实——无论它们是通过言语、声音，还是身体的动作来到这里。</p>
+    <p>这份工作有时会让人感到沉重、紧缩或僵住，也可以是温暖、喜悦、有趣的。我们一起增强你神经系统的容纳力，让它能够迎接所出现的一切；一路上，我们尊重那些反应性、保护性的模式，安抚深层的恐惧，哀悼柔软的失去。当你逐渐信任身体那份自然而灵活、能够回应生活压力的能力，一种自在的生命力和稳定的自主感往往会自然浮现。</p>
     <p class="fineprint">注册助理婚姻家庭治疗师（Registered Associate Marriage and Family Therapist）<br/>执照编号：154708<br/>执照持有人：XU, AO<br/>在持照婚姻家庭治疗师的督导下执业</p>
   </section>
 
   <section id="panel-services-zh" lang="zh-Hans">
-    <h2 class="panel-title">服务与收费</h2>
+    <h2 class="panel-title">治疗方法与收费</h2>
     <ul class="cards">
-      <li><h3>依恋修复</h3><p>处理当依恋需求被触动时出现的强烈身体反应和扭曲的看法。这些模式主要形成于生命最初的两年，大多处于无意识之中，却从根本上影响着我们在与他人的关系中如何体验自己。</p></li>
-      <li><h3>内在小孩的重新养育</h3><p>温柔地去见那些年幼的部分——它们仍在等待有人出现——并给予它们当年没有得到的：被懂得、被安抚、被保护、被喜爱。</p></li>
-      <li><h3>心理剧</h3><p>一种体验式的工作方式，把过去的场景带到当下，让卡住的部分松动开来，有空间流动和转化，并接收当年在那里所需要的东西。</p></li>
-      <li><h3>身体取向练习</h3><p>以身体为基础的觉察与探索（呼吸、扎根、动作、发声、感受），帮助你在当下觉察到战斗、逃跑、讨好或僵住的反应，并让神经系统学会让这股能量流过。</p></li>
+      <li><h3>依恋修复与内在小孩的重新养育</h3><p>我们最早的关系塑造了我们如何看待自己与他人的关系。这些模式大多形成于童年早期，基本在我们的意识之外运作；然而每当依恋需求被触动，它们便会以强烈的反应和扭曲的感知接管我们。我们一起温柔地去见你内在那些年幼的部分——它们仍在等待一位充满爱、能够懂得它们的照顾者——帮助它们接收当年错过的经验：归属、支持、滋养、保护、带着爱的界限，以及喜悦。</p></li>
+      <li><h3>心理剧</h3><p>一种体验式的工作方式，把内在的旧场景带到真实的空间中，让我们能够在当下释放、重塑并转化它们。</p></li>
+      <li><h3>身体取向练习</h3><p>以身体为基础的觉察与探索（呼吸、扎根、动作、发声和感受），帮助你在战斗、逃跑、讨好或僵住的反应出现时觉察到它们，并学习在这股能量流经神经系统时保持临在。</p></li>
+      <li><h3>马匹辅助治疗</h3><p>在符合你的目标时，我们可以在马匹治疗场地安排一次特别的咨询。马会即时回应我们的神经系统，给予诚实、不带评判的反馈，帮助我们对自己如何与他人建立连结产生新的觉察。</p></li>
     </ul>
     <p class="muted">为身在加州任何地方的来访者提供远程视频咨询。</p>
     <h3 class="fees-heading">收费</h3>
@@ -846,7 +850,7 @@ layout: null
       <tr><td>个人咨询（50 分钟）</td><td>$150</td></tr>
       <tr><td>初次咨询（20 分钟，电话）</td><td>免费</td></tr>
     </table>
-    <p>我为无法负担标准收费的来访者保留了一部分<strong>浮动收费</strong>名额。如果费用是个问题，仍然欢迎联系我，看看我们能否找到可行的办法。</p>
+    <p>我为无法负担标准收费的来访者保留了一部分<strong>浮动收费</strong>名额。欢迎你提出自己在费用方面的需要，让心理治疗对你来说变得可及。</p>
     <p>我是保险网络外（out-of-network）的服务提供者。我可以每月提供 superbill（费用明细账单）供你向保险公司申请报销，也很乐意为你说明具体流程。</p>
   </section>
 

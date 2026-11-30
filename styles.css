@@ -729,7 +729,7 @@ body.portal-active #hide-eyes {
   aspect-ratio: 1 / 1;
   object-fit: cover;
   border-radius: 14px;
-  margin: 0.2rem 0 1.4rem;
+  margin: 1.4rem 0;   /* same space above (from the title) and below (to the text) */
   border: 1px solid var(--redwood);
   box-shadow: 0 10px 26px -14px rgba(40, 30, 20, 0.55);
 }
@@ -1099,6 +1099,7 @@ html[data-lang="zh"] .contact-form textarea:focus {
 }
 /* Chinese text reads better a little looser, without tracking tricks */
 [lang="zh-Hans"] p, [lang="zh-Hans"] li { line-height: 1.85; }
+[lang="zh-Hans"] li h3 { line-height: 1.35; } /* card titles that wrap stay tight */
 
 /* walls → warm pale gold */
 html[data-lang="zh"] #room [stop-color="#efe7d7"] { stop-color: #f9e7b8; }
