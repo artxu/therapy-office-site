@@ -1,17 +1,17 @@
 ---
 layout: post
-title: "What happens in the first few sessions?"
+title: "What happens in the first session?"
 date: 2026-05-03
 summary: "Demystifying the first appointment for anyone who has been hovering over the 'send' button."
 ---
 
 ## Before you arrive
 
-Nothing to prepare. You do not need to have your story organized, your childhood mapped, or a diagnosis in mind. See it as a time set aside for you to share whatever it is that you wish for me to understand about you in the moment.
+Nothing to prepare. You do not need to have your story organized, your childhood mapped, or a diagnosis in mind. Think of it as time set aside for you to share whatever you'd like me to understand about you right now.
 
 ## The first ten minutes
 
-We handle the logistics, such as confidentiality and what it covers, how scheduling works.
+We handle the logistics, such as what confidentiality covers and how scheduling works.
 
 ## The rest of the hour
 
