@@ -453,6 +453,8 @@ layout: null
 
         <!-- ======================= BIRD (flies in when the window opens; click to chase) ======================= -->
         <g id="bird-pos">
+        <!-- turns the bird around (it's drawn facing right) -->
+        <g id="bird-turn">
         <!-- 1.5× size, anchored at the feet so every perch point stays exact -->
         <g id="bird-size" transform="translate(450 482) scale(1.5) translate(-450 -482)">
         <g id="bird" class="hotspot hotspot-soft" tabindex="0" role="button" aria-label="A little bird perched on the couch">
@@ -464,6 +466,7 @@ layout: null
           <ellipse cx="453" cy="470" rx="4.5" ry="3.5" fill="#f2e9d4"/>
           <circle cx="459" cy="462" r="1.2" fill="#1e2a30"/>
           <path d="M462 464 l6 1.5 -6 1.5 z" fill="#e8b76a"/>
+        </g>
         </g>
         </g>
         </g>
